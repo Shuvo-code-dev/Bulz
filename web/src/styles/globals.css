@@ -318,7 +318,6 @@ select:disabled {
     justify-content: center;
   }
 }
-}
 
 @media (max-width: 1024px) {
   .module-layout {

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "@styles/globals.css";
 import Navbar from "@shared/Navbar";
 import Footer from "@shared/Footer";
@@ -14,12 +13,6 @@ import NoiseOverlay from "@shared/NoiseOverlay";
 import NextTopLoader from 'nextjs-toploader';
 import ScrollProgress from "@shared/ScrollProgress";
 import PageTransition from "@/components/shared/PageTransition";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const CANONICAL_URL = "https://bulz.dev";
 
@@ -61,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable}`}>
+    <html lang="en">
       <body className="antialiased">
         {/* Navigation Progress Loader - Industrial Teal with Glow */}
         <NextTopLoader 

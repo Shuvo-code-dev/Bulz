@@ -20,26 +20,27 @@ interface AIContextType {
 const AIContext = createContext<AIContextType | undefined>(undefined);
 
 export const AIProvider = ({ children }: { children: ReactNode }) => {
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => {
+    if (typeof window === 'undefined') return [];
+
+    try {
+      const saved = localStorage.getItem('bulz-ai-history');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed as ChatMessage[];
+      }
+    } catch (error) {
+      console.error('Failed to restore AI history:', error);
+    }
+
+    return [{
+      role: 'assistant',
+      content: "Welcome to Bulz. I am the central intelligence of this ecosystem. How can I guide your mastery today?",
+      timestamp: Date.now()
+    }];
+  });
   const [isOpen, setIsOpen] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
-
-  // Load from localStorage
-  useEffect(() => {
-    const saved = localStorage.getItem('bulz-ai-history');
-    if (saved) {
-      setMessages(JSON.parse(saved));
-    } else {
-      // Initial greeting if no history
-      setMessages([
-        { 
-          role: 'assistant', 
-          content: "Welcome to Bulz. I am the central intelligence of this ecosystem. How can I guide your mastery today?", 
-          timestamp: Date.now() 
-        }
-      ]);
-    }
-  }, []);
 
   // Save to localStorage
   useEffect(() => {

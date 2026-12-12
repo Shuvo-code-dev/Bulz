@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './page.module.css';
 import { REGISTRY_GROUPS, ComponentGroup, getComponentVariantData, RegistryItem } from '@lib/registry-service';
@@ -9,15 +8,33 @@ import { useRouter } from 'next/navigation';
 import Spotlight from '@shared/Spotlight';
 import TouchScale from '@shared/TouchScale';
 import CopyNotification from '@shared/CopyNotification';
+import AdaptiveBento from '@modules/codelab/presets/AdaptiveBento';
+import AuroraBg from '@modules/codelab/presets/AuroraBg';
+import Ballpit from '@modules/codelab/presets/Ballpit';
+import BlurText from '@modules/codelab/presets/BlurText';
+import BulzQr from '@modules/codelab/presets/BulzQr';
+import ClickSpark from '@modules/codelab/presets/ClickSpark';
+import GlitchText from '@modules/codelab/presets/GlitchText';
+import LiquidChrome from '@modules/codelab/presets/LiquidChrome';
+import MagnetButton from '@modules/codelab/presets/MagnetButton';
+import ShinyText from '@modules/codelab/presets/ShinyText';
 
-// Performance Optimization: React.memo for high-fidelity component previews
+const PREVIEW_COMPONENTS: Record<string, React.ComponentType> = {
+  'Adaptive Bento': AdaptiveBento,
+  Aurora: AuroraBg,
+  Ballpit,
+  BlurText,
+  BulzQr,
+  ClickSpark,
+  GlitchText,
+  LiquidChrome,
+  Magnet: MagnetButton,
+  ShinyText,
+};
+
 const DynamicPreview = React.memo(({ componentName }: { componentName: string }) => {
-  const Component = useMemo(() => dynamic(() => import(`@modules/codelab/presets/${componentName}`), {
-    ssr: false,
-    loading: () => <div className={styles.loader}>Initializing Preview...</div>
-  }), [componentName]);
-
-  return <Component />;
+  const Component = PREVIEW_COMPONENTS[componentName];
+  return Component ? <Component /> : <div className={styles.loader}>Preview unavailable</div>;
 });
 
 DynamicPreview.displayName = 'DynamicPreview';
