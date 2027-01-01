@@ -297,6 +297,18 @@
     "endpoint": "https://api.adzuna.com/v1/api/jobs/gb/search/1"
   },
   {
+    "id": "the-jobs-api",
+    "category": "Jobs",
+    "name": "The Jobs API",
+    "method": "GET",
+    "description": "Build job boards and hiring alerts with job postings across countries. Try three US jobs from the daily demo without a key. Full searches require an API key.",
+    "auth": "No Key",
+    "https": "Yes",
+    "cors": "Yes",
+    "endpoint": "https://api.thejobsapi.com/v1/demo/jobs?limit=3",
+    "docsUrl": "https://thejobsapi.com/docs"
+  },
+  {
     "id": "free-to-play",
     "category": "Games",
     "name": "Free-To-Play Games",
