@@ -58,7 +58,7 @@ export default function ApiCard({ api }: ApiCardProps) {
             </button>
             
             <a 
-              href={api.link} 
+              href={api.docsUrl || api.link}
               target="_blank" 
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}

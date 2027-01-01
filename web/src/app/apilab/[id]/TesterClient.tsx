@@ -93,13 +93,13 @@ export default function TesterClient({ api }: { api: PublicApi }) {
              </div>
              <div className="space-y-1">
                <span className="text-[10px] text-gray-500 uppercase font-black">Documentation Protocol</span>
-               <p className="text-accent font-mono truncate">{api.link}</p>
+               <p className="text-accent font-mono truncate">{api.docsUrl || api.link}</p>
              </div>
           </div>
         </div>
 
         <a 
-          href={api.link} 
+          href={api.docsUrl || api.link}
           target="_blank" 
           rel="noopener noreferrer" 
           className="flex items-center justify-center gap-3 w-full py-4 bg-accent text-black font-bold rounded-xl hover:shadow-[0_0_30px_rgba(var(--accent-rgb),0.4)] transition-all"
